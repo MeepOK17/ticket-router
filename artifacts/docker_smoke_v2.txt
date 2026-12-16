@@ -1,0 +1,3 @@
+{"status":"ok"}
+{"model_version":"v2","run_id":"d830133dc3eb48c9a25564d09aed0174","registry_version":4,"git_commit":"cd311d0"}
+{"request_id":"041035fb-fe51-4d0a-b8cf-0cf5739020bd","category":"доставка","confidence":0.818,"model_version":"v2"}

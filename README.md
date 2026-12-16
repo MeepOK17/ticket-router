@@ -8,9 +8,9 @@
 ## архитектура
 
 ```
-data/tickets.csv ─► prepare ─► train ─► evaluate (mlflow run) ─► validate (gate f1>=0.8) ─► publish (models/<v>, mlflow registry)
-                                                                                                │
-                                                     FastAPI app/main.py  ◄── MODEL_VERSION ─────┘
+data/tickets.csv -> prepare -> train -> evaluate (mlflow run) -> validate (gate f1>=0.8) -> publish (models/<v>, mlflow registry)
+                                                                                              |
+                                                   FastAPI app/main.py  <-- MODEL_VERSION ----+
 ```
 
 - configs/v1.json baseline (tfidf по словам)
@@ -19,14 +19,14 @@ data/tickets.csv ─► prepare ─► train ─► evaluate (mlflow run) ─►
 
 ## требования
 
-python 3.12, docker, ~1 гб диска, gpu не нужен
+python 3.12+ (проверено на 3.14 в wsl ubuntu), docker, ~1 гб диска, gpu не нужен
 данные свои синтетические (data/tickets.csv), скачивать ничего не надо
 
 ## установка
 
 ```
-git clone <repo> && cd ticket-router
-python -m venv .venv && source .venv/bin/activate
+git clone https://github.com/MeepOK17/ticket-router && cd ticket-router
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 ```
@@ -46,17 +46,24 @@ python pipeline/steps.py all configs/v3_bad.json  # падает на validate, 
 ```
 mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
-открыть http://localhost:5000, эксперимент ticket-router, модель в registry ticket-router
+открыть http://localhost:5000, режим model training, эксперимент ticket-router, модель в model registry ticket-router
 
 ## airflow
 
+airflow ставится в отдельное окружение на python 3.12 (на 3.14 не работает), шаги dag запускаются python из .venv проекта
+
 ```
-pip install apache-airflow
-export AIRFLOW_HOME=~/airflow PROJECT_DIR=$(pwd)
-export AIRFLOW__CORE__DAGS_FOLDER=$(pwd)/dags
+.venv/bin/pip install uv
+.venv/bin/uv venv -p 3.12 ~/airflow-venv
+source ~/airflow-venv/bin/activate
+~/ticket-router/.venv/bin/uv pip install apache-airflow
+export AIRFLOW_HOME=~/airflow
+export AIRFLOW__CORE__DAGS_FOLDER=~/ticket-router/dags
+export AIRFLOW__CORE__LOAD_EXAMPLES=False
 airflow standalone
 ```
-dag ticket_router_pipeline, запуск руками. конфиг через trigger with config: `{"config": "configs/v3_bad.json"}` чтобы увидеть заблокированный validate
+открыть http://localhost:8080, логин admin, пароль в выводе или в ~/airflow/simple_auth_manager_passwords.json.generated
+dag ticket_router_pipeline, запуск руками. чтобы увидеть блокировку: запустить с конфигом `{"config": "configs/v3_bad.json"}`
 
 ## тесты
 
@@ -83,10 +90,11 @@ curl localhost:8000/health
 
 ## docker
 
+перед сборкой должен быть прогнан pipeline (нужна папка models/)
 ```
 docker build -t ticket-router:v2 .
-docker run -p 8000:8000 ticket-router:v2
-sh scripts/smoke.sh
+docker run -d -p 8001:8000 --name tr-v2 ticket-router:v2
+sh scripts/smoke.sh http://localhost:8001
 ```
 
 ## выпуск и откат
@@ -94,9 +102,11 @@ sh scripts/smoke.sh
 текущая версия задается MODEL_VERSION (по умолчанию v2)
 откат на v1:
 ```
-docker run -p 8000:8000 -e MODEL_VERSION=v1 ticket-router:v2
-sh scripts/smoke.sh   # в /version должно быть v1
+docker rm -f tr-v2
+docker run -d -p 8001:8000 -e MODEL_VERSION=v1 --name tr-v1 ticket-router:v2
+sh scripts/smoke.sh http://localhost:8001   # в /version должно быть v1
 ```
+после этого в mlflow перевесить алиас prod на version 1
 
 ## логи и мониторинг
 
@@ -112,7 +122,8 @@ sh scripts/smoke.sh   # в /version должно быть v1
 - `FileNotFoundError models/v2/model.joblib` -> сначала запустить pipeline для v2
 - порт 8000 занят -> `--port 8001`
 - mlflow ui пустой -> не тот путь к mlflow.db, запускать из корня проекта
-- версия sklearn другая -> модель из models/ может не загрузиться, переобучить pipeline
+- `permission denied` у docker -> перезайти в терминал после `usermod -aG docker`
+- airflow не ставится на python 3.14 -> отдельное окружение на 3.12 (см выше)
 
 ## ограничения
 
