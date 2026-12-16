@@ -53,3 +53,4 @@
 - ресурсы: модель < 1 мб, ~100 мб ram на сервис, денег не стоит
 - безопасность: текст ограничен 500 символами, пустой ввод не идет в модель, текст обращения не логируется (только длина), секретов нет, .env в .gitignore. тест с sql/html инъекцией в tests (сервис отвечает нормально, ничего не исполняется)
 - скрины mlflow: artifacts/mlflow_runs.png, mlflow_compare.png, mlflow_artifacts.png, mlflow_registry.png
+- скрины airflow: artifacts/airflow_success.png, airflow_retry.png, airflow_validate_log.png, airflow_blocked.png, airflow_runs.png. повторный запуск v2 через airflow создал новые mlflow runs и версии registry с теми же data_hash и eval_hash, prod алиас остался на версии 2
