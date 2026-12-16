@@ -1,0 +1,11 @@
+{"request_id": "729c3fa8-30a9-43fb-96d4-27c8b98801ff", "status": 200, "version": "v2", "latency_ms": 4.11, "text_len": 36, "category": "аккаунт", "confidence": 0.958}
+{"request_id": "d692706c-62d9-4fac-9223-2b4a86b96681", "status": 422, "version": "v2", "latency_ms": 0, "text_len": 0}
+{"request_id": "7f7d8008-0f37-4f3f-ba7f-1724de711c13", "status": 200, "version": "v2", "latency_ms": 0.8, "text_len": 49, "category": "другое", "confidence": 0.294}
+{"request_id": "ecb0377e-56a2-40c7-a7b9-e0b6eefce244", "status": 200, "version": "v2", "latency_ms": 3.97, "text_len": 13, "category": "доставка", "confidence": 0.818}
+{"request_id": "0998bd2d-3624-4c4a-a9a6-57c88dc70ab7", "status": 200, "version": "v2", "latency_ms": 0.82, "text_len": 21, "category": "оплата", "confidence": 0.845}
+{"request_id": "e54ca607-c84b-4039-ad5f-6b1278fe63d8", "status": 200, "version": "v2", "latency_ms": 0.71, "text_len": 14, "category": "доставка", "confidence": 0.849}
+{"request_id": "24bb9783-37f5-45ce-b238-17299f104df6", "status": 200, "version": "v2", "latency_ms": 0.72, "text_len": 18, "category": "возврат", "confidence": 0.977}
+{"request_id": "2439f756-e8a2-4095-beef-dc909655eb3b", "status": 200, "version": "v2", "latency_ms": 0.65, "text_len": 28, "category": "другое", "confidence": 0.301}
+{"request_id": "513defbf-a9a0-48d2-818b-433f9e9abec5", "status": 200, "version": "v2", "latency_ms": 0.64, "text_len": 5, "category": "другое", "confidence": 0.367}
+{"request_id": "635e4d07-962d-4ca9-9e8b-a63733c0cf17", "status": 422, "version": "v2", "latency_ms": 0, "text_len": 0}
+{"request_id": "b2e71f03-01f2-4893-9920-610195f54a83", "status": 200, "version": "v1", "latency_ms": 48.11, "text_len": 13, "category": "доставка", "confidence": 0.426}
