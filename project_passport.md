@@ -7,8 +7,8 @@
 - версия проекта: v2 (тег git `v2`)
 
 ## версии
-- репозиторий: <ссылка>, commit `<hash>`, tag `v2`
-- окружение: python 3.12, scikit-learn 1.9.1, mlflow 3.18.1, fastapi 0.168.0 (requirements.txt)
+- репозиторий: https://github.com/MeepOK17/ticket-router, commit `94b5d71`, tag `v2`
+- окружение: python 3.14 локально (3.12 в ci и docker), scikit-learn 1.9.1, mlflow 3.18.1, fastapi 0.168.0 (requirements.txt)
 - данные: data/tickets.csv, 64 примера, md5 4409b5aac5
 - eval: eval/eval_v1.csv, 16 случаев, md5 95b3a8f545
 - признаки: v1 tfidf по словам, v2 tfidf char_wb 2-4, конфиги в configs/
@@ -25,8 +25,8 @@
 
 ## mlflow
 - experiment: ticket-router
-- run v1: `<run_id>`, run v2 (выпуск): `<run_id>`
-- registry: модель ticket-router, версия `<n>` = v2
+- run v1: `25b4a8aebaf04b24acbf1e4b5b899381`, run v2 (выпуск): `bafc5a25c29e4038bb14fbcf1197a0cd`, run v3_bad (заблокирован): `6575dfd6e7a74605b27d214109f9c998`
+- registry: модель ticket-router, версия `2` = v2 алиас prod, версия `1` = v1 алиас prev
 - артефакты run: конфиг, eval_predictions.csv, errors.csv, confusion_matrix.csv, модель
 - связь: в тегах run git_commit, data_hash, eval_hash, python, sklearn. то же самое в models/v2/meta.json и в /version
 - лог запроса: logs/requests.jsonl (request_id, version, latency_ms, status)
@@ -52,3 +52,4 @@
 - откат: перезапуск контейнера с MODEL_VERSION=v1 (или образ с прошлым тегом), потом scripts/smoke.sh и проверка /version
 - ресурсы: модель < 1 мб, ~100 мб ram на сервис, денег не стоит
 - безопасность: текст ограничен 500 символами, пустой ввод не идет в модель, текст обращения не логируется (только длина), секретов нет, .env в .gitignore. тест с sql/html инъекцией в tests (сервис отвечает нормально, ничего не исполняется)
+- скрины mlflow: artifacts/mlflow_runs.png, mlflow_compare.png, mlflow_artifacts.png, mlflow_registry.png
