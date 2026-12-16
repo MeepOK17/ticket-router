@@ -1,0 +1,8 @@
+{
+  "version": "v3_bad",
+  "description": "плохая версия для проверки gate: всего 5 признаков",
+  "features": {"analyzer": "word", "ngram_min": 1, "ngram_max": 1, "max_features": 5},
+  "model": {"C": 1.0},
+  "min_proba": 0.3,
+  "seed": 42
+}

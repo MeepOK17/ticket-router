@@ -1,0 +1,8 @@
+{
+  "version": "v1",
+  "description": "baseline: tfidf по словам + logreg",
+  "features": {"analyzer": "word", "ngram_min": 1, "ngram_max": 1, "max_features": null},
+  "model": {"C": 1.0},
+  "min_proba": 0.3,
+  "seed": 42
+}

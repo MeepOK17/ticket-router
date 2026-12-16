@@ -1,0 +1,25 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_TRACKING_URI: sqlite:///mlflow.db
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: pipeline + quality gate (v2)
+        run: python pipeline/steps.py all configs/v2.json
+      - name: gate должен заблокировать v3_bad
+        run: "! python pipeline/steps.py all configs/v3_bad.json"
+      - run: pytest -q
+      - name: docker build + smoke test
+        run: |
+          docker build -t ticket-router:${GITHUB_SHA::7} .
+          docker run -d -p 8000:8000 --name svc ticket-router:${GITHUB_SHA::7}
+          sleep 5
+          curl -f localhost:8000/health
+          curl -f -X POST localhost:8000/predict -H "Content-Type: application/json" -d '{"text":"где мой заказ"}'

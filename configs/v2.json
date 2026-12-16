@@ -1,0 +1,8 @@
+{
+  "version": "v2",
+  "description": "candidate: tfidf по символьным n-граммам 2-4 + logreg",
+  "features": {"analyzer": "char_wb", "ngram_min": 2, "ngram_max": 4, "max_features": null},
+  "model": {"C": 10.0},
+  "min_proba": 0.45,
+  "seed": 42
+}
